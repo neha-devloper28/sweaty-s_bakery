@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sweet Crumbs Bakery</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --cream:#FDF6EC;
+  --cream2:#F9EDD8;
+  --pink:#F4C6C6;
+  --pink2:#E8A0A0;
+  --brown:#5C3317;
+  --brown2:#7A4528;
+  --gold:#C9943A;
+  --white:#FFFFFF;
+  --text:#2C1810;
+  --text2:#5A3825;
+  --text3:#8B6355;
+  --shadow:rgba(92,51,23,0.12);
+}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(253,246,236,0.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(201,148,58,0.2);padding:0 24px}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--brown);letter-spacing:-0.3px}
+.logo span{color:var(--gold)}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{font-size:14px;font-weight:500;color:var(--text2);text-decoration:none;transition:color 0.2s}
+.nav-links a:hover{color:var(--brown)}
+.nav-cta{background:var(--brown);color:white;border:none;padding:10px 20px;border-radius:50px;font-size:13px;font-weight:600;cursor:pointer;transition:all 0.2s;font-family:'DM Sans',sans-serif}
+.nav-cta:hover{background:var(--brown2);transform:translateY(-1px)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding:100px 24px 60px;background:linear-gradient(135deg,var(--cream) 0%,var(--cream2) 100%)}
+.hero-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--pink);color:var(--brown);font-size:12px;font-weight:600;padding:6px 14px;border-radius:50px;margin-bottom:20px;letter-spacing:0.5px}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(36px,5vw,58px);font-weight:700;line-height:1.15;color:var(--brown);margin-bottom:20px}
+.hero h1 em{color:var(--gold);font-style:italic}
+.hero-sub{font-size:17px;color:var(--text3);line-height:1.7;margin-bottom:36px;max-width:440px}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn-primary{background:var(--brown);color:white;border:none;padding:15px 30px;border-radius:50px;font-size:15px;font-weight:600;cursor:pointer;transition:all 0.25s;font-family:'DM Sans',sans-serif;display:flex;align-items:center;gap:8px}
+.btn-primary:hover{background:var(--brown2);transform:translateY(-2px);box-shadow:0 8px 24px var(--shadow)}
+.btn-outline{background:transparent;color:var(--brown);border:2px solid var(--brown);padding:13px 28px;border-radius:50px;font-size:15px;font-weight:600;cursor:pointer;transition:all 0.25s;font-family:'DM Sans',sans-serif}
+.btn-outline:hover{background:var(--brown);color:white;transform:translateY(-2px)}
+.hero-stats{display:flex;gap:32px;margin-top:40px}
+.stat{text-align:center}
+.stat-num{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--brown)}
+.stat-label{font-size:12px;color:var(--text3);margin-top:2px}
+.hero-img-wrap{position:relative}
+.hero-img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:24px;box-shadow:0 24px 60px var(--shadow)}
+.hero-float{position:absolute;background:white;border-radius:16px;padding:14px 18px;box-shadow:0 8px 32px var(--shadow);display:flex;align-items:center;gap:12px}
+.hero-float-1{top:30px;left:-30px}
+.hero-float-2{bottom:40px;right:-20px}
+.float-icon{font-size:24px}
+.float-text strong{display:block;font-size:13px;font-weight:600;color:var(--text)}
+.float-text span{font-size:11px;color:var(--text3)}
+
+/* SECTION COMMON */
+section{padding:80px 24px}
+.section-inner{max-width:1200px;margin:0 auto}
+.section-header{text-align:center;margin-bottom:60px}
+.section-eye{font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(28px,4vw,42px);font-weight:700;color:var(--brown);margin-bottom:14px}
+.section-sub{font-size:15px;color:var(--text3);max-width:480px;margin:0 auto;line-height:1.7}
+
+/* CATEGORIES */
+.categories{background:var(--white)}
+.cat-tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:50px}
+.cat-tab{padding:10px 22px;border-radius:50px;border:1.5px solid rgba(92,51,23,0.2);background:transparent;color:var(--text2);font-size:14px;font-weight:500;cursor:pointer;transition:all 0.2s;font-family:'DM Sans',sans-serif}
+.cat-tab.active,.cat-tab:hover{background:var(--brown);color:white;border-color:var(--brown)}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px}
+.product-card{background:var(--cream);border-radius:20px;overflow:hidden;transition:all 0.3s;cursor:pointer;border:1px solid rgba(201,148,58,0.1)}
+.product-card:hover{transform:translateY(-6px);box-shadow:0 16px 48px var(--shadow)}
+.product-img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.product-body{padding:18px 20px 20px}
+.product-badge{font-size:10px;font-weight:600;letter-spacing:0.8px;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.product-name{font-family:'Playfair Display',serif;font-size:19px;font-weight:600;color:var(--brown);margin-bottom:6px}
+.product-desc{font-size:13px;color:var(--text3);line-height:1.6;margin-bottom:14px}
+.product-footer{display:flex;align-items:center;justify-content:space-between}
+.product-price{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--brown)}
+.product-price small{font-size:12px;font-weight:400;color:var(--text3);font-family:'DM Sans',sans-serif}
+.btn-order{background:var(--brown);color:white;border:none;padding:9px 18px;border-radius:50px;font-size:13px;font-weight:600;cursor:pointer;transition:all 0.2s;font-family:'DM Sans',sans-serif}
+.btn-order:hover{background:var(--brown2);transform:scale(1.03)}
+
+/* TRUST STRIP */
+.trust{background:var(--cream2);padding:40px 24px}
+.trust-inner{max-width:1200px;margin:0 auto;display:flex;justify-content:center;gap:60px;flex-wrap:wrap}
+.trust-item{display:flex;align-items:center;gap:12px}
+.trust-icon{width:44px;height:44px;background:var(--pink);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px}
+.trust-text strong{display:block;font-size:15px;font-weight:600;color:var(--brown)}
+.trust-text span{font-size:12px;color:var(--text3)}
+
+/* SPECIALS */
+.specials-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.special-card{border-radius:24px;overflow:hidden;position:relative;min-height:300px;display:flex;align-items:flex-end}
+.special-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.special-overlay{position:relative;background:linear-gradient(transparent,rgba(44,24,16,0.85));padding:28px;width:100%}
+.special-label{font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--pink);margin-bottom:6px}
+.special-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:white;margin-bottom:6px}
+.special-desc{font-size:13px;color:rgba(255,255,255,0.8);margin-bottom:14px}
+.btn-white{background:white;color:var(--brown);border:none;padding:9px 20px;border-radius:50px;font-size:13px;font-weight:600;cursor:pointer;transition:all 0.2s;font-family:'DM Sans',sans-serif}
+.btn-white:hover{background:var(--cream);transform:scale(1.03)}
+
+/* ORDER MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(44,24,16,0.6);z-index:200;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.open{display:flex}
+.modal{background:white;border-radius:24px;width:100%;max-width:520px;max-height:90vh;overflow-y:auto;padding:36px}
+.modal-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:28px}
+.modal-title{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--brown)}
+.modal-sub{font-size:13px;color:var(--text3);margin-top:4px}
+.modal-close{background:var(--cream);border:none;width:36px;height:36px;border-radius:50%;font-size:18px;cursor:pointer;color:var(--text2);display:flex;align-items:center;justify-content:center}
+.form-group{margin-bottom:18px}
+.form-label{display:block;font-size:13px;font-weight:600;color:var(--text2);margin-bottom:6px}
+.form-input{width:100%;padding:12px 16px;border:1.5px solid rgba(92,51,23,0.15);border-radius:12px;font-size:14px;color:var(--text);font-family:'DM Sans',sans-serif;background:var(--cream);transition:border-color 0.2s;outline:none}
+.form-input:focus{border-color:var(--gold)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.selected-product{background:var(--cream2);border-radius:12px;padding:14px 16px;margin-bottom:20px;display:flex;align-items:center;gap:14px}
+.sel-img{width:60px;height:60px;object-fit:cover;border-radius:10px}
+.sel-name{font-weight:600;color:var(--brown);font-size:15px}
+.sel-price{font-size:13px;color:var(--text3)}
+.form-btns{display:flex;gap:12px;margin-top:24px}
+.btn-wa{background:#25D366;color:white;border:none;padding:14px 24px;border-radius:50px;font-size:14px;font-weight:600;cursor:pointer;transition:all 0.2s;font-family:'DM Sans',sans-serif;flex:1;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-wa:hover{background:#1ebe57;transform:translateY(-2px)}
+.btn-submit{background:var(--brown);color:white;border:none;padding:14px 24px;border-radius:50px;font-size:14px;font-weight:600;cursor:pointer;transition:all 0.2s;font-family:'DM Sans',sans-serif;flex:1}
+.btn-submit:hover{background:var(--brown2);transform:translateY(-2px)}
+
+/* TESTIMONIALS */
+.testimonials{background:var(--white)}
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.test-card{background:var(--cream);border-radius:20px;padding:28px;border:1px solid rgba(201,148,58,0.15)}
+.test-stars{color:var(--gold);font-size:16px;margin-bottom:14px}
+.test-text{font-size:14px;color:var(--text2);line-height:1.75;font-style:italic;margin-bottom:20px}
+.test-author{display:flex;align-items:center;gap:12px}
+.test-avatar{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--pink)}
+.test-name{font-weight:600;font-size:14px;color:var(--brown)}
+.test-occasion{font-size:12px;color:var(--text3)}
+
+/* HOW IT WORKS */
+.how{background:var(--cream2)}
+.steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.step-card{text-align:center;padding:28px 20px}
+.step-num{width:52px;height:52px;background:var(--brown);color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:22px;font-weight:700;margin:0 auto 16px}
+.step-icon{font-size:28px;margin-bottom:10px}
+.step-title{font-weight:600;font-size:16px;color:var(--brown);margin-bottom:8px}
+.step-desc{font-size:13px;color:var(--text3);line-height:1.6}
+
+/* ADMIN */
+.admin{background:var(--brown);color:white;padding:60px 24px}
+.admin-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1.5fr;gap:60px;align-items:start}
+.admin-left h2{font-family:'Playfair Display',serif;font-size:32px;font-weight:700;margin-bottom:14px}
+.admin-left p{color:rgba(255,255,255,0.7);font-size:15px;line-height:1.7;margin-bottom:24px}
+.admin-panel{background:rgba(255,255,255,0.08);border-radius:20px;padding:24px;border:1px solid rgba(255,255,255,0.12)}
+.admin-tab{display:flex;gap:8px;margin-bottom:20px}
+.a-tab{padding:8px 16px;border-radius:50px;font-size:13px;font-weight:500;cursor:pointer;border:1px solid rgba(255,255,255,0.2);color:rgba(255,255,255,0.7);background:transparent;transition:all 0.2s;font-family:'DM Sans',sans-serif}
+.a-tab.active{background:var(--gold);color:white;border-color:var(--gold)}
+.order-row{background:rgba(255,255,255,0.06);border-radius:12px;padding:14px 16px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between}
+.order-info strong{font-size:14px;color:white;display:block}
+.order-info span{font-size:12px;color:rgba(255,255,255,0.55)}
+.order-badge{padding:4px 12px;border-radius:50px;font-size:11px;font-weight:600}
+.badge-pending{background:rgba(201,148,58,0.25);color:var(--gold)}
+.badge-done{background:rgba(37,211,102,0.2);color:#25D366}
+.admin-btn{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:white;padding:6px 14px;border-radius:8px;font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background 0.2s}
+.admin-btn:hover{background:rgba(255,255,255,0.2)}
+
+/* CONTACT */
+.contact{background:var(--white)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.contact-info h3{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--brown);margin-bottom:14px}
+.contact-info p{font-size:15px;color:var(--text3);line-height:1.7;margin-bottom:28px}
+.contact-items{display:flex;flex-direction:column;gap:16px}
+.contact-item{display:flex;align-items:center;gap:14px}
+.contact-icon{width:44px;height:44px;background:var(--pink);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.contact-text strong{display:block;font-size:14px;font-weight:600;color:var(--brown)}
+.contact-text span{font-size:13px;color:var(--text3)}
+.contact-form{background:var(--cream);border-radius:24px;padding:32px}
+.contact-form h3{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--brown);margin-bottom:24px}
+
+/* FOOTER */
+footer{background:var(--text);color:rgba(255,255,255,0.8);padding:48px 24px 28px}
+.footer-inner{max-width:1200px;margin:0 auto}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:36px}
+.footer-logo{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:white;margin-bottom:10px}
+.footer-logo span{color:var(--gold)}
+.footer-tagline{font-size:13px;color:rgba(255,255,255,0.5);line-height:1.7;margin-bottom:20px}
+.footer-social{display:flex;gap:10px}
+.social-btn{width:36px;height:36px;background:rgba(255,255,255,0.1);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;transition:background 0.2s}
+.social-btn:hover{background:rgba(255,255,255,0.2)}
+.footer-col h4{font-size:13px;font-weight:600;color:white;letter-spacing:0.5px;margin-bottom:16px}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.footer-col ul li a{font-size:13px;color:rgba(255,255,255,0.5);text-decoration:none;transition:color 0.2s}
+.footer-col ul li a:hover{color:white}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.08);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:gap}
+.footer-bottom p{font-size:12px;color:rgba(255,255,255,0.4)}
+
+/* WHATSAPP FLOAT */
+.wa-float{position:fixed;bottom:28px;right:28px;z-index:150;background:#25D366;color:white;border:none;width:58px;height:58px;border-radius:50%;font-size:26px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 24px rgba(37,211,102,0.45);transition:all 0.25s;animation:pulse 2.5s infinite}
+.wa-float:hover{transform:scale(1.1);box-shadow:0 10px 32px rgba(37,211,102,0.55)}
+@keyframes pulse{0%,100%{box-shadow:0 6px 24px rgba(37,211,102,0.45)}50%{box-shadow:0 6px 32px rgba(37,211,102,0.7)}}
+.wa-tooltip{position:fixed;bottom:100px;right:28px;z-index:149;background:white;border-radius:12px;padding:10px 16px;font-size:13px;font-weight:500;color:var(--brown);box-shadow:0 4px 20px var(--shadow);display:none}
+.wa-tooltip.show{display:block}
+
+/* SUCCESS */
+.success-msg{display:none;background:#e8f9ee;border-radius:16px;padding:24px;text-align:center;margin-top:20px}
+.success-msg.show{display:block}
+.success-msg h3{color:#1a7a3a;font-family:'Playfair Display',serif;font-size:20px;margin-bottom:6px}
+.success-msg p{color:#2d8a4e;font-size:14px}
+
+@media(max-width:768px){
+.hero-inner,.specials-grid,.test-grid,.steps-grid,.contact-grid,.footer-top,.admin-inner{grid-template-columns:1fr}
+.form-row{grid-template-columns:1fr}
+.hero-float{display:none}
+.hero-img{aspect-ratio:1/1}
+.hero-stats{gap:20px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo">Sweet <span>Crumbs</span> Bakery</div>
+    <ul class="nav-links">
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#specials">Specials</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav-cta" onclick="openOrder(null)">🎂 Order Now</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">🌟 Pune's Favourite Home Bakery</div>
+      <h1>Freshly Baked<br><em>Happiness</em><br>Delivered</h1>
+      <p class="hero-sub">Handcrafted cakes, pastries &amp; custom creations made with love. Every bite tells a story — let us make yours unforgettable.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="openOrder(null)">🎂 Order Now</button>
+        <button class="btn-outline" onclick="scrollTo('menu')">View Menu</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-num">2,400+</div>
+          <div class="stat-label">Happy Customers</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">8 yrs</div>
+          <div class="stat-label">Of Baking Love</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">4.9 ⭐</div>
+          <div class="stat-label">Average Rating</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-img-wrap">
+      <img class="hero-img" src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&q=80" alt="Beautiful layered birthday cake" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=600&q=80'">
+      <div class="hero-float hero-float-1">
+        <div class="float-icon">🎂</div>
+        <div class="float-text">
+          <strong>Custom Cakes</strong>
+          <span>Any design, any occasion</span>
+        </div>
+      </div>
+      <div class="hero-float hero-float-2">
+        <div class="float-icon">🚚</div>
+        <div class="float-text">
+          <strong>Free Delivery</strong>
+          <span>Orders above ₹800</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="trust">
+  <div class="trust-inner">
+    <div class="trust-item">
+      <div class="trust-icon">🌿</div>
+      <div class="trust-text">
+        <strong>100% Natural</strong>
+        <span>No preservatives</span>
+      </div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">👩‍🍳</div>
+      <div class="trust-text">
+        <strong>Home Baked</strong>
+        <span>Made fresh daily</span>
+      </div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">🎁</div>
+      <div class="trust-text">
+        <strong>Gift Packaging</strong>
+        <span>Beautiful wrapping</span>
+      </div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">💚</div>
+      <div class="trust-text">
+        <strong>Eggless Options</strong>
+        <span>Fully customisable</span>
+      </div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">🏆</div>
+      <div class="trust-text">
+        <strong>Award Winning</strong>
+        <span>Pune Food Awards 2024</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MENU -->
+<section class="categories" id="menu">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-eye">Our Menu</div>
+      <div class="section-title">Every Bite, A Celebration</div>
+      <div class="section-sub">From decadent birthday cakes to delicate pastries — crafted with the finest ingredients and a lot of love.</div>
+    </div>
+    <div class="cat-tabs" id="cat-tabs">
+      <button class="cat-tab active" onclick="filterProducts('all',this)">All Items</button>
+      <button class="cat-tab" onclick="filterProducts('cake',this)">🎂 Cakes</button>
+      <button class="cat-tab" onclick="filterProducts('pastry',this)">🥐 Pastries</button>
+      <button class="cat-tab" onclick="filterProducts('cupcake',this)">🧁 Cupcakes</button>
+      <button class="cat-tab" onclick="filterProducts('cookie',this)">🍪 Cookies</button>
+    </div>
+    <div class="products-grid" id="products-grid"></div>
+  </div>
+</section>
+
+<!-- SPECIALS -->
+<section id="specials" style="background:var(--cream);padding:80px 24px">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-eye">Signature Collection</div>
+      <div class="section-title">Our Most Loved Creations</div>
+    </div>
+    <div class="specials-grid">
+      <div class="special-card">
+        <img src="https://images.unsplash.com/photo-1535141192574-5d4897c12636?w=700&q=80" alt="Wedding cake" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=700&q=80'">
+        <div class="special-overlay">
+          <div class="special-label">✨ Wedding Special</div>
+          <div class="special-title">Timeless Tiered Cakes</div>
+          <div class="special-desc">Elegant multi-tier wedding cakes crafted for your most cherished day. Custom designs from ₹3,500.</div>
+          <button class="btn-white" onclick="openOrder({name:'Wedding Cake',price:'Starting ₹3,500',category:'Wedding',img:'https://images.unsplash.com/photo-1535141192574-5d4897c12636?w=300&q=80'})">Request a Quote</button>
+        </div>
+      </div>
+      <div class="special-card">
+        <img src="https://images.unsplash.com/photo-1483695028939-5bb13f8648b0?w=700&q=80" alt="Custom designer cake" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&q=80'">
+        <div class="special-overlay">
+          <div class="special-label">🎨 Custom Design</div>
+          <div class="special-title">Your Dream Cake, Realised</div>
+          <div class="special-desc">Send us a photo or description — we'll bring your vision to life with edible art. Every design is one of a kind.</div>
+          <button class="btn-white" onclick="openOrder({name:'Custom Designer Cake',price:'Starting ₹1,200',category:'Custom',img:'https://images.unsplash.com/photo-1483695028939-5bb13f8648b0?w=300&q=80'})">Design My Cake</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-eye">Simple Process</div>
+      <div class="section-title">Order in 4 Easy Steps</div>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <div class="step-icon">🍰</div>
+        <div class="step-title">Choose Your Cake</div>
+        <div class="step-desc">Browse our menu and pick your favourite, or describe your dream creation.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <div class="step-icon">📝</div>
+        <div class="step-title">Share the Details</div>
+        <div class="step-desc">Tell us the name, occasion, date, and any special design requests.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <div class="step-icon">💳</div>
+        <div class="step-title">Confirm &amp; Pay</div>
+        <div class="step-desc">Pay a 50% advance via UPI, GPay or cash. Balance on delivery.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">4</div>
+        <div class="step-icon">🚪</div>
+        <div class="step-title">Delivered Fresh</div>
+        <div class="step-desc">We deliver across Pune — fresh, on time, and beautifully packaged.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-eye">Customer Love</div>
+      <div class="section-title">What Our Customers Say</div>
+      <div class="section-sub">Real stories from real celebrations — because every cake deserves a happy ending.</div>
+    </div>
+    <div class="test-grid">
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <div class="test-text">"The wedding cake was absolutely stunning. Three tiers of perfection — every guest was raving about it. We got so many compliments that people thought it was from a 5-star hotel!"</div>
+        <div class="test-author">
+          <img class="test-avatar" src="https://images.unsplash.com/photo-1494790108755-2616b8a4b45a?w=100&q=80" alt="Priya" loading="lazy" onerror="this.src='https://i.pravatar.cc/100?img=1'">
+          <div>
+            <div class="test-name">Priya Sharma</div>
+            <div class="test-occasion">Wedding Cake, Koregaon Park</div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <div class="test-text">"Ordered a SpiderMan theme cake for my son's 5th birthday. The detail was incredible — he refused to cut it! The chocolate sponge was the softest I've ever tasted. Will definitely order again."</div>
+        <div class="test-author">
+          <img class="test-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="Rahul" loading="lazy" onerror="this.src='https://i.pravatar.cc/100?img=3'">
+          <div>
+            <div class="test-name">Rahul Joshi</div>
+            <div class="test-occasion">Birthday Cake, Aundh</div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <div class="test-text">"I ordered a corporate dessert hamper for 30 people — everything arrived on time and looked so professional. The macarons and cupcakes were a hit. My colleagues thought we'd ordered from a premium café."</div>
+        <div class="test-author">
+          <img class="test-avatar" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80" alt="Sneha" loading="lazy" onerror="this.src='https://i.pravatar.cc/100?img=5'">
+          <div>
+            <div class="test-name">Sneha Kulkarni</div>
+            <div class="test-occasion">Corporate Order, Hinjewadi</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ADMIN PANEL -->
+<section class="admin" id="admin">
+  <div class="admin-inner">
+    <div class="admin-left">
+      <div style="font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:10px">Admin Dashboard</div>
+      <h2>Manage Your Business</h2>
+      <p>A simple, powerful panel to view incoming orders, manage your product menu, and track order status — no code needed.</p>
+      <button class="btn-white" style="background:var(--gold);color:white;border:none;padding:12px 24px;border-radius:50px;font-size:14px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif" onclick="showAdmin()">🔐 Open Admin Panel</button>
+    </div>
+    <div class="admin-panel">
+      <div class="admin-tab">
+        <button class="a-tab active" onclick="showTab('orders',this)">📦 Orders</button>
+        <button class="a-tab" onclick="showTab('products',this)">🍰 Products</button>
+      </div>
+      <div id="tab-orders">
+        <div id="orders-list"></div>
+      </div>
+      <div id="tab-products" style="display:none">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px" id="admin-products"></div>
+        <button class="btn-primary" style="width:100%;justify-content:center;font-size:13px;padding:10px" onclick="addProduct()">+ Add New Product</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-eye">Get in Touch</div>
+      <div class="section-title">We'd Love to Hear From You</div>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Visit Us or Say Hello</h3>
+        <p>Have a question about a custom design? Want to discuss your wedding cake? We're just a call or WhatsApp message away!</p>
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div class="contact-text">
+              <strong>Find Us</strong>
+              <span>12, Rose Garden Lane, Baner, Pune — 411045</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div class="contact-text">
+              <strong>Call / WhatsApp</strong>
+              <span>+91 98765 43210</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">✉️</div>
+            <div class="contact-text">
+              <strong>Email Us</strong>
+              <span>hello@sweetcrumbs.in</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">🕐</div>
+            <div class="contact-text">
+              <strong>Hours</strong>
+              <span>Mon–Sat: 9am–8pm · Sun: 10am–5pm</span>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:28px;background:var(--cream2);border-radius:16px;overflow:hidden;border:1px solid rgba(201,148,58,0.2)">
+          <div style="background:var(--cream2);padding:18px 20px;font-size:13px;color:var(--text3);text-align:center">
+            📍 12, Rose Garden Lane, Baner, Pune<br>
+            <span style="font-size:11px;color:var(--text3);margin-top:4px;display:block">Click to open in Google Maps</span>
+          </div>
+          <div style="height:6px;background:linear-gradient(to right,var(--pink),var(--gold),var(--pink))"></div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <h3>Send Us a Message</h3>
+        <div class="form-group">
+          <label class="form-label">Your Name</label>
+          <input class="form-input" type="text" id="c-name" placeholder="Priya Sharma">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Phone</label>
+            <input class="form-input" type="tel" id="c-phone" placeholder="+91 98765 43210">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input class="form-input" type="email" id="c-email" placeholder="you@email.com">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Message</label>
+          <textarea class="form-input" id="c-msg" rows="4" placeholder="Tell us about your order or query..."></textarea>
+        </div>
+        <button class="btn-primary" style="width:100%;justify-content:center" onclick="sendContact()">Send Message 📨</button>
+        <div class="success-msg" id="contact-success">
+          <h3>Message Sent! 🎉</h3>
+          <p>We'll get back to you within 2 hours. Thank you!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">Sweet <span>Crumbs</span></div>
+        <div class="footer-tagline">Handcrafted with love in Pune since 2016. Every cake is a work of art, every bite a memory.</div>
+        <div class="footer-social">
+          <div class="social-btn">📘</div>
+          <div class="social-btn">📸</div>
+          <div class="social-btn">💬</div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Menu</h4>
+        <ul>
+          <li><a href="#">Birthday Cakes</a></li>
+          <li><a href="#">Wedding Cakes</a></li>
+          <li><a href="#">Cupcakes</a></li>
+          <li><a href="#">Pastries</a></li>
+          <li><a href="#">Cookies</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#">Custom Designs</a></li>
+          <li><a href="#">Corporate Orders</a></li>
+          <li><a href="#">Dessert Tables</a></li>
+          <li><a href="#">Delivery</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Info</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Refund Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Sweet Crumbs Bakery · Pune, Maharashtra · All rights reserved</p>
+      <p>Made with 🍰 in Pune</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ORDER MODAL -->
+<div class="modal-overlay" id="order-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title">Place Your Order</div>
+        <div class="modal-sub">We'll confirm within 30 minutes via WhatsApp</div>
+      </div>
+      <button class="modal-close" onclick="closeOrder()">✕</button>
+    </div>
+    <div class="selected-product" id="modal-product-info"></div>
+    <div class="form-group">
+      <label class="form-label">Your Name *</label>
+      <input class="form-input" type="text" id="o-name" placeholder="Priya Sharma">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">WhatsApp Number *</label>
+        <input class="form-input" type="tel" id="o-phone" placeholder="+91 98765 43210">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Quantity</label>
+        <input class="form-input" type="number" id="o-qty" value="1" min="1">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Occasion</label>
+        <select class="form-input" id="o-occasion">
+          <option>Birthday</option>
+          <option>Wedding</option>
+          <option>Anniversary</option>
+          <option>Baby Shower</option>
+          <option>Corporate</option>
+          <option>Just Because 🎉</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Delivery Date *</label>
+        <input class="form-input" type="date" id="o-date">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Name on Cake (optional)</label>
+      <input class="form-input" type="text" id="o-cakename" placeholder="e.g. Happy Birthday Ananya!">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Special Instructions</label>
+      <textarea class="form-input" id="o-notes" rows="3" placeholder="Eggless, nut allergy, specific flavour, design reference..."></textarea>
+    </div>
+    <div class="form-btns">
+      <button class="btn-wa" onclick="orderViaWhatsApp()">
+        <span>💬</span> Order on WhatsApp
+      </button>
+      <button class="btn-submit" onclick="submitOrder()">Submit Order</button>
+    </div>
+    <div class="success-msg" id="order-success">
+      <h3>Order Placed! 🎂</h3>
+      <p>We've received your order and will WhatsApp you within 30 minutes to confirm details.</p>
+    </div>
+  </div>
+</div>
+
+<!-- WHATSAPP FLOAT -->
+<button class="wa-float" onclick="quickWA()" title="Order on WhatsApp">💬</button>
+
+<script>
+const products=[
+{id:1,cat:'cake',name:'Classic Chocolate Truffle',price:650,unit:'500g',desc:'Rich Belgian chocolate layers with silky truffle frosting. A timeless classic that never disappoints.',img:'https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?w=400&q=80',badge:'Bestseller'},
+{id:2,cat:'cake',name:'Strawberry Dream Cake',price:750,unit:'500g',desc:'Light vanilla sponge with fresh strawberry compote and cream cheese frosting. Perfect for summer birthdays.',img:'https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=400&q=80',badge:''},
+{id:3,cat:'cake',name:'Royal Red Velvet',price:800,unit:'500g',desc:'Velvety red sponge with tangy cream cheese frosting. Regal, indulgent, and always impressive.',img:'https://images.unsplash.com/photo-1616541823729-00fe0aacd32c?w=400&q=80',badge:'Popular'},
+{id:4,cat:'cake',name:'Black Forest Gateau',price:700,unit:'500g',desc:'German classic — chocolate sponge, kirsch-soaked cherries and freshly whipped cream. Old school luxury.',img:'https://images.unsplash.com/photo-1607478900766-efe13248b125?w=400&q=80',badge:''},
+{id:5,cat:'cupcake',name:'Salted Caramel Cupcakes',price:75,unit:'each',desc:'Fluffy vanilla base with salted caramel buttercream. A perfect balance of sweet and salty.',img:'https://images.unsplash.com/photo-1614707267537-b85aaf00c4b7?w=400&q=80',badge:'Fan Favourite'},
+{id:6,cat:'cupcake',name:'Oreo Crunch Cupcakes',price:70,unit:'each',desc:'Moist chocolate cupcake topped with Oreo buttercream and a whole Oreo cookie. Kids go wild for these!',img:'https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?w=400&q=80',badge:''},
+{id:7,cat:'pastry',name:'Butter Croissants',price:65,unit:'each',desc:'Flaky, golden, buttery layers baked fresh every morning. Best enjoyed warm with our house jam.',img:'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400&q=80',badge:'Morning Fresh'},
+{id:8,cat:'pastry',name:'Mango Tart',price:120,unit:'each',desc:'Crisp shortcrust pastry shell filled with vanilla custard and topped with fresh Alphonso mango slices.',img:'https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=400&q=80',badge:'Seasonal'},
+{id:9,cat:'cookie',name:'Chunky Choco Chip Cookies',price:40,unit:'each',desc:'Thick and chewy with generous chunks of dark chocolate. Baked to golden perfection, edges crisp, centres soft.',img:'https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=400&q=80',badge:''},
+{id:10,cat:'cookie',name:'Assorted Cookie Box',price:350,unit:'box of 12',desc:'A curated selection — choco chip, oatmeal raisin, shortbread, and snickerdoodle. Perfect gifting box.',img:'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=400&q=80',badge:'Gift Ready'},
+];
+
+let orders=JSON.parse(localStorage.getItem('scb_orders')||'[]');
+let selectedProduct=null;
+let currentFilter='all';
+
+function renderProducts(filter){
+  const grid=document.getElementById('products-grid');
+  const filtered=filter==='all'?products:products.filter(p=>p.cat===filter);
+  grid.innerHTML=filtered.map(p=>`
+    <div class="product-card">
+      <img class="product-img" src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&q=80'">
+      <div class="product-body">
+        ${p.badge?`<div class="product-badge">★ ${p.badge}</div>`:'<div class="product-badge" style="opacity:0">.</div>'}
+        <div class="product-name">${p.name}</div>
+        <div class="product-desc">${p.desc}</div>
+        <div class="product-footer">
+          <div class="product-price">₹${p.price} <small>/ ${p.unit}</small></div>
+          <button class="btn-order" onclick="openOrder({name:'${p.name}',price:'₹${p.price} / ${p.unit}',category:'${p.cat}',img:'${p.img}'})">Order Now</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterProducts(cat,btn){
+  currentFilter=cat;
+  document.querySelectorAll('.cat-tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts(cat);
+}
+
+function openOrder(product){
+  selectedProduct=product;
+  const info=document.getElementById('modal-product-info');
+  if(product){
+    info.innerHTML=`<img class="sel-img" src="${product.img}" alt="${product.name}" onerror="this.src='https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=300&q=80'"><div><div class="sel-name">${product.name}</div><div class="sel-price">${product.price}</div></div>`;
+    info.style.display='flex';
+  }else{
+    info.innerHTML='<div style="font-size:14px;color:var(--text3)">🎂 Choose from our menu or describe a custom cake below</div>';
+    info.style.display='flex';
+  }
+  document.getElementById('order-success').classList.remove('show');
+  document.getElementById('order-modal').classList.add('open');
+  const tomorrow=new Date();tomorrow.setDate(tomorrow.getDate()+1);
+  document.getElementById('o-date').min=tomorrow.toISOString().split('T')[0];
+}
+
+function closeOrder(){
+  document.getElementById('order-modal').classList.remove('open');
+}
+
+function orderViaWhatsApp(){
+  const name=document.getElementById('o-name').value;
+  const phone=document.getElementById('o-phone').value;
+  const qty=document.getElementById('o-qty').value;
+  const occasion=document.getElementById('o-occasion').value;
+  const date=document.getElementById('o-date').value;
+  const cakename=document.getElementById('o-cakename').value;
+  const notes=document.getElementById('o-notes').value;
+  const product=selectedProduct?selectedProduct.name:'Custom Order';
+  const price=selectedProduct?selectedProduct.price:'To be quoted';
+  const msg=`🎂 *New Order — Sweet Crumbs Bakery*%0A%0A*Product:* ${product}%0A*Price:* ${price}%0A*Qty:* ${qty}%0A*Customer:* ${name}%0A*Phone:* ${phone}%0A*Occasion:* ${occasion}%0A*Delivery Date:* ${date}%0A${cakename?`*Name on Cake:* ${cakename}%0A`:''}${notes?`*Notes:* ${notes}`:''}`;
+  window.open(`https://wa.me/919876543210?text=${msg}`,'_blank');
+}
+
+function submitOrder(){
+  const name=document.getElementById('o-name').value;
+  const phone=document.getElementById('o-phone').value;
+  const date=document.getElementById('o-date').value;
+  if(!name||!phone||!date){alert('Please fill in your name, phone number, and delivery date.');return;}
+  const order={
+    id:'ORD'+Date.now(),
+    product:selectedProduct?selectedProduct.name:'Custom Order',
+    price:selectedProduct?selectedProduct.price:'TBD',
+    customer:name,phone,
+    occasion:document.getElementById('o-occasion').value,
+    date,qty:document.getElementById('o-qty').value,
+    cakename:document.getElementById('o-cakename').value,
+    notes:document.getElementById('o-notes').value,
+    status:'Pending',
+    timestamp:new Date().toLocaleString('en-IN')
+  };
+  orders.unshift(order);
+  localStorage.setItem('scb_orders',JSON.stringify(orders));
+  document.getElementById('order-success').classList.add('show');
+  renderAdminOrders();
+  setTimeout(()=>closeOrder(),4000);
+}
+
+function sendContact(){
+  const name=document.getElementById('c-name').value;
+  const phone=document.getElementById('c-phone').value;
+  if(!name||!phone){alert('Please enter your name and phone number.');return;}
+  document.getElementById('contact-success').classList.add('show');
+}
+
+function quickWA(){
+  window.open('https://wa.me/919876543210?text=Hi%20Sweet%20Crumbs!%20I%27d%20like%20to%20place%20a%20cake%20order%20%F0%9F%8E%82','_blank');
+}
+
+function renderAdminOrders(){
+  const list=document.getElementById('orders-list');
+  const demo=[
+    {id:'ORD001',product:'Chocolate Truffle',customer:'Priya S.',date:'2025-08-15',status:'Pending',price:'₹650'},
+    {id:'ORD002',product:'Red Velvet Cake',customer:'Rahul J.',date:'2025-08-16',status:'Completed',price:'₹800'},
+    {id:'ORD003',product:'Wedding Cake',customer:'Meera K.',date:'2025-08-20',status:'Pending',price:'₹4,200'},
+  ];
+  const all=[...orders.slice(0,3),...demo].slice(0,5);
+  list.innerHTML=all.map(o=>`
+    <div class="order-row">
+      <div class="order-info">
+        <strong>${o.product}</strong>
+        <span>${o.customer} · ${o.date}</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <span class="order-badge ${o.status==='Pending'?'badge-pending':'badge-done'}">${o.status}</span>
+        <button class="admin-btn" onclick="toggleStatus(this,'${o.id}')">✓</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleStatus(btn,id){
+  const row=btn.closest('.order-row');
+  const badge=row.querySelector('.order-badge');
+  if(badge.classList.contains('badge-pending')){
+    badge.textContent='Completed';badge.classList.remove('badge-pending');badge.classList.add('badge-done');
+  }else{
+    badge.textContent='Pending';badge.classList.remove('badge-done');badge.classList.add('badge-pending');
+  }
+}
+
+function showTab(tab,btn){
+  document.querySelectorAll('.a-tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-orders').style.display=tab==='orders'?'block':'none';
+  document.getElementById('tab-products').style.display=tab==='products'?'block':'none';
+  if(tab==='products')renderAdminProducts();
+}
+
+function renderAdminProducts(){
+  const el=document.getElementById('admin-products');
+  el.innerHTML=products.slice(0,4).map(p=>`
+    <div style="background:rgba(255,255,255,0.06);border-radius:10px;padding:12px;border:1px solid rgba(255,255,255,0.1)">
+      <div style="font-size:13px;font-weight:600;color:white;margin-bottom:4px">${p.name}</div>
+      <div style="font-size:12px;color:rgba(255,255,255,0.6)">₹${p.price} / ${p.unit}</div>
+      <div style="display:flex;gap:6px;margin-top:8px">
+        <button class="admin-btn" style="font-size:11px;padding:4px 10px">Edit</button>
+        <button class="admin-btn" style="font-size:11px;padding:4px 10px">Hide</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function addProduct(){alert('In production, this opens an add product form connected to your database. Product data is stored and reflected on the menu instantly!');}
+function showAdmin(){document.getElementById('admin').scrollIntoView({behavior:'smooth'});}
+function scrollTo(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});}
+
+renderProducts('all');
+renderAdminOrders();
+renderAdminProducts();
+
+document.getElementById('order-modal').addEventListener('click',function(e){if(e.target===this)closeOrder();});
+</script>
+</body>
+</html>
